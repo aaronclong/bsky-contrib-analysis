@@ -19,6 +19,9 @@ uv run --with jupyter jupyter lab
 - git stats
   - https://gitstats.sourceforge.net/
   - pullrequest details wouldn't be available
+- privacy
+  - hash the handles to respect privacy to a degree
+  - https://pypi.org/project/cityhash/
 
 ## Memberlist
 
