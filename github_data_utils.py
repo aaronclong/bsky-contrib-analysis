@@ -3,12 +3,13 @@ from dtos import PullRequest
 
 def map_node_to_pr_dto(pr_node: dict) -> PullRequest:
     author = pr_node['author']
+    handle = author.get('login') if author is not None else None
     return PullRequest(
         number=pr_node['number'],
         # number=pr_node.get('number'), # till refetch
         title=pr_node['title'],
         url=pr_node['url'],
-        author=author['login'],
+        author=handle,
         createdAt=pr_node['createdAt'],
         mergedAt=pr_node.get('mergedAt'),
         closedAt=pr_node.get('closedAt'),

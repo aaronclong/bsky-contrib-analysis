@@ -6,8 +6,8 @@ class PullRequest(NamedTuple):
     number: str
     title: str
     url: str
-    author: str
     createdAt: datetime
     state: str
+    author: Optional[str]
     mergedAt: Optional[datetime] = None
     closedAt: Optional[datetime] = None
