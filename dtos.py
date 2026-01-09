@@ -3,7 +3,7 @@ from datetime import datetime
 from typing import Optional
 
 class PullRequest(NamedTuple):
-    number: int
+    number: str
     title: str
     url: str
     author: str
