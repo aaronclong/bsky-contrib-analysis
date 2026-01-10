@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "cityhash>=0.4.10",
+    "json5>=0.13.0",
     "pandas>=2.3.3",
     "pygithub>=2.8.1",
 ]
