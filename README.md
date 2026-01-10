@@ -22,6 +22,10 @@ uv run --with jupyter jupyter lab
 - privacy
   - hash the handles to respect privacy to a degree
   - https://pypi.org/project/cityhash/
+- hash outputs to gurantee
+  - https://www.programiz.com/python-programming/examples/hash-file 
+- Hook this up to Github Actions
+  - https://medium.com/@liljess981/automating-my-jupyter-notebook-with-github-actions-40336139e86b 
 
 ## Memberlist
 
