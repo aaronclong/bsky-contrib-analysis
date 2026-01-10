@@ -76,7 +76,7 @@ class RepoDataResolver:
       }
     }
     """
-    
+
     def __init__(self, gh_client: Github):
         self.__gh_client = gh_client
 
@@ -95,21 +95,15 @@ class RepoDataResolver:
             limit = metadata.get('limit')
             remaining = metadata.get('remaining')
             print(f'Just ran: ${remaining}/${limit} in quota')
-        
+
             for pr_node in get_data_nodes(data):
                 yield map_node_to_pr_dto(pr_node)
 
     def get_contributors(self, owner: str, repo: str):
-        repo = self.__gh_client.get_repo(f"{owner}/{repo}")
+        repo_client = self.__gh_client.get_repo(f"{owner}/{repo}")
 
         # Get contributors
         return [
             Contributors(handle=c.login, contributions=c.contributions)
-            for c in repo.get_contributors()
+            for c in repo_client.get_contributors()
         ]
-            
-          
-    
-    
-
-    
