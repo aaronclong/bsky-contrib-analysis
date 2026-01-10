@@ -1,0 +1,32 @@
+[
+  // REPO_OWNER = "bluesky-social"  # Replace with the repository owner
+  // REPO_NAME = "atproto"
+  {
+    "owner": "bluesky-social",
+    "repo": "atproto",
+  },
+  {
+    "owner": "bluesky-social",
+    "repo": "social-app",
+  },
+  {
+    "owner": "bluesky-social",
+    "repo": "ozone",
+  },
+  {
+    "owner": "bluesky-social",
+    "repo": "indigo",
+  },
+  {
+    "owner": "bluesky-social",
+    "repo": "feed-generator",
+  },
+  {
+    "owner": "bluesky-social",
+    "repo": "pds",
+  },
+  {
+    "owner": "bluesky-social",
+    "repo": "goat",
+  },
+]
