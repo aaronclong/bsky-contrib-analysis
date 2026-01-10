@@ -1,5 +1,7 @@
-from typing import Tuple
-from dtos import PullRequest
+from github import Github
+from typing import Tuple, Iterable
+
+from dtos import PullRequest, Contributors
 
 def map_node_to_pr_dto(pr_node: dict) -> PullRequest:
     author = pr_node['author']
@@ -47,3 +49,67 @@ def metadata_extractor(data: dict):
         "reset": data.get('x-ratelimit-reset'),
         "used": data.get('x-ratelimit-used')
     }
+
+class RepoDataResolver:
+    """Simple Wrapper to ease github data fetching"""
+    __QUERY = """
+    query($owner: String!, $repo: String!, $endCursor: String) {
+      repository(owner: $owner, name: $repo) {
+        pullRequests(first: 100, after: $endCursor) {
+          pageInfo {
+            endCursor
+            hasNextPage
+          }
+          nodes {
+            number
+            title
+            url
+            author {
+              login
+            }
+            createdAt
+            mergedAt
+            closedAt
+            state
+          }
+        }
+      }
+    }
+    """
+    
+    def __init__(self, gh_client: Github):
+        self.__gh_client = gh_client
+
+    def stream_pr_data(self, owner: str, repo: str) -> Iterable[PullRequest]:
+        has_pages = True
+        last_cursor = None
+        variables = { "owner": owner, "repo": repo, "endCursor": last_cursor }
+
+        while has_pages:
+            headers, data = self.__gh_client.requester.graphql_query(self.__QUERY, variables)
+            has_pages, last_cursor = has_another_page(data)
+            print(f'Last cursor: ${last_cursor}')
+            variables['endCursor'] = last_cursor
+
+            metadata = metadata_extractor(headers)
+            limit = metadata.get('limit')
+            remaining = metadata.get('remaining')
+            print(f'Just ran: ${remaining}/${limit} in quota')
+        
+            for pr_node in get_data_nodes(data):
+                yield map_node_to_pr_dto(pr_node)
+
+    def get_contributors(self, owner: str, repo: str):
+        repo = self.__gh_client.get_repo(f"{owner}/{repo}")
+
+        # Get contributors
+        return [
+            Contributors(handle=c.login, contributions=c.contributions)
+            for c in repo.get_contributors()
+        ]
+            
+          
+    
+    
+
+    

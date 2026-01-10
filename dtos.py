@@ -11,3 +11,7 @@ class PullRequest(NamedTuple):
     author: Optional[str]
     mergedAt: Optional[datetime] = None
     closedAt: Optional[datetime] = None
+
+class Contributors(NamedTuple):
+    handle: str
+    contributions: int
