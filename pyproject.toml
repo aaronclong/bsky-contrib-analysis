@@ -9,6 +9,8 @@ dependencies = [
     "json5>=0.13.0",
     "pandas>=2.3.3",
     "pygithub>=2.8.1",
+    "scipy>=1.17.0",
+    "statsmodels>=0.14.6",
 ]
 
 [dependency-groups]
